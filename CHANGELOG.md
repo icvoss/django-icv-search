@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-09
+
 ### Added
 
 - **`include_subclasses` on an auto-index entry** (#67). Connects every
