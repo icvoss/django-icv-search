@@ -232,6 +232,7 @@ All settings are namespaced under `ICV_SEARCH_*`. Every setting has a sensible d
 | `async` | `bool` | from `ICV_SEARCH_ASYNC_INDEXING` | Override async behaviour for this index only |
 | `auto_create` | `bool` | `True` | Create the `SearchIndex` record and engine index if they do not yet exist |
 | `should_update` | `str` | `""` | Dotted path to a callable `(instance) -> bool`. A false result removes any existing document after the database transaction commits |
+| `include_subclasses` | `bool` | `False` | Also watch every concrete (multi-table) and proxy subclass of `model`, including subclasses defined after startup. Django sends a subclass's own class as the signal sender, so without this a subclass's saves are never indexed |
 
 ```python
 ICV_SEARCH_AUTO_INDEX = {
@@ -248,6 +249,24 @@ ICV_SEARCH_AUTO_INDEX = {
     },
 }
 ```
+
+**Registering an index from a package.** A reusable app can contribute its
+own index without asking the consumer to edit settings, by calling
+`register_auto_index()` from its `AppConfig.ready()`:
+
+```python
+from icv_search import register_auto_index
+
+register_auto_index(
+    "cms_pages",
+    "icv_cms_pages.Page",
+    include_subclasses=True,
+    should_update="icv_cms.pages.search.is_indexable",
+)
+```
+
+The consumer keeps the last word: an `ICV_SEARCH_AUTO_INDEX` entry with the
+same name replaces the registration, and `"cms_pages": None` disables it.
 
 ```python
 # blog/search.py

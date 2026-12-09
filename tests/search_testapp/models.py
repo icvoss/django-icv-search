@@ -131,3 +131,20 @@ class GeoVenueWithProperty(SearchableMixin, BaseModel):
     def coordinates(self) -> tuple[float, float]:
         """Return ``(lat, lng)`` tuple for geo indexing."""
         return (self.lat, self.lng)
+
+
+class FeatureArticle(Article):
+    """Multi-table subclass of Article (django-icv-search#67)."""
+
+    subtitle = models.CharField(max_length=200, default="")
+
+    class Meta:
+        app_label = "search_testapp"
+
+
+class ArticleProxy(Article):
+    """Proxy subclass of Article (django-icv-search#67)."""
+
+    class Meta:
+        app_label = "search_testapp"
+        proxy = True

@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **`include_subclasses` on an auto-index entry** (#67). Connects every
+  concrete (multi-table) and proxy subclass of the configured model, and any
+  subclass prepared after startup, so a model family indexes under one index.
+  Django sends a subclass's own class as the signal sender, so before this a
+  subclass's saves were silently not indexed.
+- **`register_auto_index(name, model, **config)` and
+  `unregister_auto_index(name)`** (#67). A package registers its own index
+  from `AppConfig.ready()`; an `ICV_SEARCH_AUTO_INDEX` entry of the same name
+  replaces it, and a value of `None` disables it.
+
+### On upgrade
+
+- Nothing changes for an existing configuration: `include_subclasses`
+  defaults to `False`, and settings entries connect exactly as before.
+  `ICV_SEARCH_AUTO_INDEX` now accepts `None` as an entry value (meaning
+  "disable the package registration of this name").
+
 ## [1.6.2] - 2026-11-26
 
 ### Changed
