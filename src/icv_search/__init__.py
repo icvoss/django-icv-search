@@ -9,7 +9,12 @@ __version__ = "1.6.2"
 
 default_app_config = "icv_search.apps.IcvSearchConfig"
 
-from icv_search.auto_index import disconnect_auto_index_signals, skip_index_update  # noqa: E402
+from icv_search.auto_index import (  # noqa: E402
+    disconnect_auto_index_signals,
+    register_auto_index,
+    skip_index_update,
+    unregister_auto_index,
+)
 from icv_search.backends import get_search_backend, reset_search_backend  # noqa: E402
 from icv_search.exceptions import (  # noqa: E402
     IcvSearchError,
@@ -52,6 +57,8 @@ __all__ = [
     "TaskResult",
     # Auto-indexing
     "disconnect_auto_index_signals",
+    "register_auto_index",
+    "unregister_auto_index",
     "skip_index_update",
     # Query builder
     "SearchQuery",
